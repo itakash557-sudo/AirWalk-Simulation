@@ -3,30 +3,6 @@
 > **Simulation Notice:** AirWalk is an interactive, browser-based 3D hardware engineering simulation built with React, TypeScript, Three.js / React Three Fiber, and Tailwind CSS. No physical hardware prototype, ESP32 connection, live GPS tracking, or real GSM/SMS transmission occurs—all sensor readings, motor outputs, and alerts are software-simulated.
 
 ---
-
-## What Makes AirWalk New & Different Compared to Other Bags?
-
-| Feature | Normal Backpack | Manual Trolley / Generic Motorized Luggage | **AirWalk Smart System** |
-| :--- | :--- | :--- | :--- |
-| **Shoulder & Back Strain** | 100% load borne on shoulders (`5–20 kg`) | Transfers vertical load to wheels, but push/pull effort remains 100% manual | **Weight-aware motorized wheel assist** scales help automatically from `0–20 kg` |
-| **Control Philosophy** | Unpowered | Manual force or rigid autonomous "follow-me" modes | **Human-in-the-loop Force Sensor:** responds to a light finger push/pull/turn; **weight alone never moves the bag** |
-| **Convertible 2-in-1 Modes** | Backpack only | Usually rigid hardshell suitcase | **Backpack Mode** (handle retracted) & **Trolley Mode** (handle extended + dual motorized rear wheels) |
-| **Collision & Escape Safety** | None | None | **ToF/Ultrasonic obstacle stop** blocks forward collision while safely allowing reverse or pivot turn around obstacles |
-| **Emergency Cutoff** | None | Basic power switch (if any) | **Latching Emergency Stop (`Tier 1`)** cuts both motors to `0%` immediately until manual reset |
-| **Children Safety & Anti-Snatching** | None | None | **MPU6050 sudden fall detection + BLE safety tag separation** triggers a live **Demo Phone SMS & simulated GPS alert** |
-| **On-Bag Status Readout** | None | None | **Live OLED telemetry** showing weight, mode, direction, Left/Right motor %, and safety warnings |
-
-### Key Innovations Highlighted in This Simulator
-1. **Weight-Aware Proportional Assistance:** Computes assist magnitude using:
-   $$\text{PWM}_{\text{base}} = K_f \times |F_{\text{eff}}| \times (1 + \alpha \times W_n)$$
-   with independent Left/Right differential wheel speeds for smooth curved turning and slew-rate acceleration/deceleration ramping.
-2. **Strict 5-Tier Safety Priority Hierarchy:**
-   `1. Emergency Stop` > `2. Obstacle Detection` > `3. Sensor Fault` > `4. No User Input` > `5. Normal Motor Assistance`
-3. **Children Safety — Sudden Fall & BLE Tag Separation:** Simulates sudden impact + tilt (`82°`), starts a confirmation countdown (`I'm OK` cancelable), and shows an incoming **Demo Phone SMS** alert with simulated GPS coordinates when a fall or BLE tag separation occurs.
-4. **Complete Visual & Verification Suite:** Includes your uploaded 3D GLB model (`textured_articulated.glb`) in a bright showroom, an **Action Demo Video (`Watch Demo`)**, **14 hardware component cards**, **animated system data flows**, and an **automated 14-scenario Testing Laboratory**.
-
----
-
 ## How to Run the Project
 
 ### Prerequisites
@@ -61,6 +37,30 @@ npm run build
 Runs `tsc -b && vite build` and outputs the production bundle to `dist/`.
 
 ---
+
+## What Makes AirWalk New & Different Compared to Other Bags?
+
+| Feature | Normal Backpack | Manual Trolley / Generic Motorized Luggage | **AirWalk Smart System** |
+| :--- | :--- | :--- | :--- |
+| **Shoulder & Back Strain** | 100% load borne on shoulders (`5–20 kg`) | Transfers vertical load to wheels, but push/pull effort remains 100% manual | **Weight-aware motorized wheel assist** scales help automatically from `0–20 kg` |
+| **Control Philosophy** | Unpowered | Manual force or rigid autonomous "follow-me" modes | **Human-in-the-loop Force Sensor:** responds to a light finger push/pull/turn; **weight alone never moves the bag** |
+| **Convertible 2-in-1 Modes** | Backpack only | Usually rigid hardshell suitcase | **Backpack Mode** (handle retracted) & **Trolley Mode** (handle extended + dual motorized rear wheels) |
+| **Collision & Escape Safety** | None | None | **ToF/Ultrasonic obstacle stop** blocks forward collision while safely allowing reverse or pivot turn around obstacles |
+| **Emergency Cutoff** | None | Basic power switch (if any) | **Latching Emergency Stop (`Tier 1`)** cuts both motors to `0%` immediately until manual reset |
+| **Children Safety & Anti-Snatching** | None | None | **MPU6050 sudden fall detection + BLE safety tag separation** triggers a live **Demo Phone SMS & simulated GPS alert** |
+| **On-Bag Status Readout** | None | None | **Live OLED telemetry** showing weight, mode, direction, Left/Right motor %, and safety warnings |
+
+### Key Innovations Highlighted in This Simulator
+1. **Weight-Aware Proportional Assistance:** Computes assist magnitude using:
+   $$\text{PWM}_{\text{base}} = K_f \times |F_{\text{eff}}| \times (1 + \alpha \times W_n)$$
+   with independent Left/Right differential wheel speeds for smooth curved turning and slew-rate acceleration/deceleration ramping.
+2. **Strict 5-Tier Safety Priority Hierarchy:**
+   `1. Emergency Stop` > `2. Obstacle Detection` > `3. Sensor Fault` > `4. No User Input` > `5. Normal Motor Assistance`
+3. **Children Safety — Sudden Fall & BLE Tag Separation:** Simulates sudden impact + tilt (`82°`), starts a confirmation countdown (`I'm OK` cancelable), and shows an incoming **Demo Phone SMS** alert with simulated GPS coordinates when a fall or BLE tag separation occurs.
+4. **Complete Visual & Verification Suite:** Includes your uploaded 3D GLB model (`textured_articulated.glb`) in a bright showroom, an **Action Demo Video (`Watch Demo`)**, **14 hardware component cards**, **animated system data flows**, and an **automated 14-scenario Testing Laboratory**.
+
+---
+
 
 ## Controls & Keyboard Shortcuts
 
