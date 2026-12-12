@@ -1,7 +1,7 @@
 # AirWalk — Weight-Aware Motor-Assisted Smart Backpack (3D Engineering Simulation)
 
 ## Live Demo
-- **Live Demo (Vercel):** [https://your-airwalk-app.vercel.app](https://your-airwalk-app.vercel.app) *(replace with your deployed Vercel URL)*
+- **Live Demo (Vercel):** [https://your-airwalk-app.vercel.app](https://airwalk-simulation.vercel.app) *(replace with your deployed Vercel URL)*
 
 > **Simulation Notice:** AirWalk is an interactive, browser-based 3D hardware engineering simulation built with React, TypeScript, Three.js / React Three Fiber, and Tailwind CSS. No physical hardware prototype, ESP32 connection, live GPS tracking, or real GSM/SMS transmission occurs—all sensor readings, motor outputs, and alerts are software-simulated.
 
